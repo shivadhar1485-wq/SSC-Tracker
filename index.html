@@ -114,7 +114,7 @@
         .input-group input, .input-group select { padding: 10px; font-size: 0.9rem; border: 1px solid var(--border-color); border-radius: 8px; outline: none; }
         .input-group input { flex: 1; }
         .input-group select { background: white; max-width: 120px; font-size: 0.8rem; font-weight: 600; }
-        .input-group button { background: var(--primary-purple); color: white; border: none; padding: 0 14px; font-size: 1.1rem; border-radius: 8px; }
+        .input-group button { background: var(--primary-purple); color: white; border: none; padding: 0 14px; font-size: 1.1rem; border-radius: 8px; cursor: pointer; }
 
         .topic-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
         .topic-item { display: flex; flex-direction: column; padding: 12px; border-radius: 8px; border: 1px solid var(--border-color); background-color: var(--card-bg); gap: 8px; }
@@ -142,18 +142,27 @@
         .btn-q { background: #ffffff; border: 1px solid rgba(0,0,0,0.15); min-width: 36px; height: 36px; font-size: 0.85rem; font-weight: bold; border-radius: 6px; display: flex; align-items: center; justify-content: center; }
         .q-count { min-width: 40px; text-align: center; font-weight: bold; font-size: 0.95rem; }
 
-        /* Advanced Storage Clipboard Input Window Mechanics */
-        .backup-card { background: #e2e8f0; border-radius: 10px; padding: 12px; margin-top: 20px; border: 1px dashed #cbd5e1; display: flex; flex-direction: column; gap: 8px; }
-        .backup-card h3 { margin: 0; font-size: 0.9rem; color: #475569; }
-        .backup-textarea { width: 100%; height: 70px; font-family: monospace; font-size: 0.75rem; padding: 6px; border-radius: 6px; border: 1px solid #cbd5e1; box-sizing: border-box; resize: none; background: #fff; color: #333; }
-        .backup-btn-group { display: flex; gap: 8px; }
-        .btn-backup { flex: 1; background: #475569; color: white; border: none; padding: 12px 6px; border-radius: 6px; font-weight: bold; font-size: 0.8rem; text-align: center; }
-        .btn-backup.restore { background: #2d3748; }
+        /* Direct GitHub Sync Panel */
+        .backup-card { background: #ffffff; border-radius: 10px; padding: 14px; margin-top: 20px; border: 1px solid var(--border-color); box-shadow: 0 4px 10px rgba(0,0,0,0.04); display: flex; flex-direction: column; gap: 10px; }
+        .gh-header { display: flex; justify-content: space-between; align-items: center; }
+        .gh-header h3 { margin: 0; font-size: 0.95rem; color: var(--text-dark); }
+        .gh-status { font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 12px; background: #edf2f7; color: var(--text-muted); }
+        .gh-status.ok { background: #d1fae5; color: #065f46; }
+        .gh-status.err { background: #fee2e2; color: #991b1b; }
+        .gh-status.busy { background: #e0e7ff; color: #3730a3; }
 
-        /* Native high capacity drop panel for mobile pasting limit overrides */
-        .restore-drop-window { display: none; flex-direction: column; gap: 8px; background: #cbd5e1; padding: 10px; border-radius: 6px; margin-top: 5px; }
-        .restore-drop-window.active { display: flex; }
-        .restore-input-area { width: 100%; height: 100px; font-family: monospace; font-size: 0.75rem; padding: 6px; border-radius: 4px; border: 1px solid #94a3b8; box-sizing: border-box; }
+        .gh-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .gh-input { width: 100%; box-sizing: border-box; padding: 9px 10px; font-size: 0.82rem; border: 1px solid var(--border-color); border-radius: 6px; outline: none; background: #f8fafc; }
+        .gh-input:focus { border-color: var(--primary-purple); background: #fff; }
+        .gh-full { grid-column: span 2; }
+
+        .backup-btn-group { display: flex; gap: 8px; }
+        .btn-backup { flex: 1; background: #475569; color: white; border: none; padding: 10px 6px; border-radius: 6px; font-weight: bold; font-size: 0.8rem; text-align: center; cursor: pointer; }
+        .btn-backup.primary { background: var(--primary-purple); }
+        .btn-backup.push { background: #10b981; }
+        .btn-backup.pull { background: #3b82f6; }
+
+        .gh-auto-row { display: flex; align-items: center; justify-content: space-between; font-size: 0.78rem; color: var(--text-muted); font-weight: 600; padding-top: 2px; }
     </style>
 </head>
 <body>
@@ -252,17 +261,32 @@
             </label>
         </div>
 
+        <!-- DIRECT GITHUB SYNC PANEL -->
         <div class="backup-card">
-            <h3>Fail-Safe Clipboard Backup Guard</h3>
-            <textarea id="backup-code-box" class="backup-textarea" placeholder="Your data snapshot string code is loaded automatically..." readonly onclick="this.select();"></textarea>
-            <div class="backup-btn-group">
-                <button class="btn-backup" onclick="copyBackupToClipboard()">Copy Backup Code</button>
-                <button class="btn-backup restore" onclick="toggleRestoreWindow()">Load Old Backup Window</button>
+            <div class="gh-header">
+                <h3>GitHub Cloud Sync</h3>
+                <span class="gh-status" id="gh-status-badge">Not Configured</span>
             </div>
-            
-            <div class="restore-drop-window" id="mobile-restore-gate">
-                <textarea id="mobile-paste-area" class="restore-input-area" placeholder="Paste your massive backup text block here..."></textarea>
-                <button class="btn-backup restore" onclick="executeNativeImportPipeline()" style="background:#10b981;">Confirm & Restore Database</button>
+
+            <div class="gh-grid">
+                <input type="text" id="gh-owner" class="gh-input" placeholder="GitHub Username">
+                <input type="text" id="gh-repo" class="gh-input" placeholder="Repo Name (e.g. ssc-data)">
+                <input type="text" id="gh-path" class="gh-input gh-full" placeholder="File Path (e.g. ssc_syllabus.json)">
+                <input type="password" id="gh-token" class="gh-input gh-full" placeholder="Fine-grained PAT (Contents: Read & Write)">
+            </div>
+
+            <div class="gh-auto-row">
+                <span>Auto-sync changes to GitHub</span>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="gh-auto-toggle" onchange="saveGHConfig()">
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="backup-btn-group">
+                <button class="btn-backup primary" onclick="saveGHConfig(true)">Save Key</button>
+                <button class="btn-backup pull" onclick="pullFromGitHub()">Pull Data</button>
+                <button class="btn-backup push" onclick="pushToGitHub()">Push Now</button>
             </div>
         </div>
     </div>
@@ -284,12 +308,183 @@
         let autoSortActive = JSON.parse(localStorage.getItem('sscV9_Sort')) || false;
         let currentTab = 'dash';
 
-        function saveData() {
+        // GitHub Config State
+        let ghConfig = JSON.parse(localStorage.getItem('sscV9_GHConfig')) || {
+            owner: '',
+            repo: '',
+            path: 'ssc_syllabus.json',
+            token: '',
+            autoSync: true
+        };
+        let syncTimer = null;
+
+        function initGHUI() {
+            document.getElementById('gh-owner').value = ghConfig.owner || '';
+            document.getElementById('gh-repo').value = ghConfig.repo || '';
+            document.getElementById('gh-path').value = ghConfig.path || 'ssc_syllabus.json';
+            document.getElementById('gh-token').value = ghConfig.token || '';
+            document.getElementById('gh-auto-toggle').checked = ghConfig.autoSync !== false;
+
+            if (isGHConfigured()) {
+                setGHStatus('Ready', 'ok');
+            } else {
+                setGHStatus('Not Configured', '');
+            }
+        }
+
+        function isGHConfigured() {
+            return ghConfig.owner && ghConfig.repo && ghConfig.path && ghConfig.token;
+        }
+
+        function setGHStatus(text, type) {
+            const badge = document.getElementById('gh-status-badge');
+            badge.innerText = text;
+            badge.className = 'gh-status' + (type ? ' ' + type : '');
+        }
+
+        function saveGHConfig(showToast = false) {
+            ghConfig = {
+                owner: document.getElementById('gh-owner').value.trim(),
+                repo: document.getElementById('gh-repo').value.trim(),
+                path: document.getElementById('gh-path').value.trim() || 'ssc_syllabus.json',
+                token: document.getElementById('gh-token').value.trim(),
+                autoSync: document.getElementById('gh-auto-toggle').checked
+            };
+            localStorage.setItem('sscV9_GHConfig', JSON.stringify(ghConfig));
+            if (isGHConfigured()) {
+                setGHStatus('Key Saved', 'ok');
+                if (showToast) alert('GitHub sync key & repo details saved locally.');
+            } else {
+                setGHStatus('Incomplete', 'err');
+                if (showToast) alert('Please fill in Username, Repo Name, File Path, and Token.');
+            }
+        }
+
+        // UTF-8 safe Base64 helpers (handles Bengali, emojis, etc.)
+        function utf8ToBase64(str) {
+            return btoa(unescape(encodeURIComponent(str)));
+        }
+        function base64ToUtf8(b64) {
+            return decodeURIComponent(escape(atob(b64.replace(/\n/g, ''))));
+        }
+
+        async function pushToGitHub() {
+            if (!isGHConfigured()) return;
+            setGHStatus('Syncing...', 'busy');
+
+            const url = `https://api.github.com/repos/${ghConfig.owner}/${ghConfig.repo}/contents/${ghConfig.path}`;
+            const headers = {
+                'Authorization': `Bearer ${ghConfig.token}`,
+                'Accept': 'application/vnd.github+json',
+                'Content-Type': 'application/json'
+            };
+
+            try {
+                // Step 1: Fetch current SHA if file already exists
+                let sha = undefined;
+                const getRes = await fetch(url, { headers });
+                if (getRes.ok) {
+                    const existing = await getRes.json();
+                    sha = existing.sha;
+                } else if (getRes.status !== 404) {
+                    throw new Error(`Check failed (${getRes.status})`);
+                }
+
+                // Step 2: Prepare payload
+                const payloadData = {
+                    trackerData,
+                    subGroupsMap,
+                    targetThresholds,
+                    autoSortActive,
+                    updatedAt: new Date().toISOString()
+                };
+
+                const body = {
+                    message: `Sync SSC Syllabus (${new Date().toLocaleString()})`,
+                    content: utf8ToBase64(JSON.stringify(payloadData, null, 2)),
+                    ...(sha ? { sha } : {})
+                };
+
+                // Step 3: Commit file to GitHub
+                const putRes = await fetch(url, {
+                    method: 'PUT',
+                    headers,
+                    body: JSON.stringify(body)
+                });
+
+                if (!putRes.ok) {
+                    const errData = await putRes.json().catch(() => ({}));
+                    throw new Error(errData.message || `HTTP ${putRes.status}`);
+                }
+
+                const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                setGHStatus(`Synced ${timeStr}`, 'ok');
+            } catch (err) {
+                console.error(err);
+                setGHStatus('Sync Failed', 'err');
+            }
+        }
+
+        async function pullFromGitHub() {
+            if (!isGHConfigured()) {
+                alert('Please configure and save your GitHub details first.');
+                return;
+            }
+            setGHStatus('Pulling...', 'busy');
+
+            const url = `https://api.github.com/repos/${ghConfig.owner}/${ghConfig.repo}/contents/${ghConfig.path}`;
+            try {
+                const res = await fetch(url, {
+                    headers: {
+                        'Authorization': `Bearer ${ghConfig.token}`,
+                        'Accept': 'application/vnd.github+json'
+                    }
+                });
+
+                if (!res.ok) {
+                    throw new Error(res.status === 404 ? 'File not found in repo yet.' : `HTTP ${res.status}`);
+                }
+
+                const fileObj = await res.json();
+                const parsedData = JSON.parse(base64ToUtf8(fileObj.content));
+
+                if (parsedData.trackerData && parsedData.subGroupsMap) {
+                    trackerData = parsedData.trackerData;
+                    subGroupsMap = parsedData.subGroupsMap;
+                    if (parsedData.targetThresholds) targetThresholds = parsedData.targetThresholds;
+                    if (typeof parsedData.autoSortActive === 'boolean') autoSortActive = parsedData.autoSortActive;
+
+                    saveLocalOnly();
+                    render();
+                    setGHStatus('Pulled OK', 'ok');
+                    alert('Syllabus data successfully pulled from GitHub!');
+                } else {
+                    throw new Error('Invalid JSON format inside GitHub file.');
+                }
+            } catch (err) {
+                console.error(err);
+                setGHStatus('Pull Failed', 'err');
+                alert('Could not pull data: ' + err.message);
+            }
+        }
+
+        function saveLocalOnly() {
             localStorage.setItem('sscV9_Data', JSON.stringify(trackerData));
             localStorage.setItem('sscV9_Groups', JSON.stringify(subGroupsMap));
             localStorage.setItem('sscV9_Targets', JSON.stringify(targetThresholds));
             localStorage.setItem('sscV9_Sort', JSON.stringify(autoSortActive));
-            updateBackupCodeBoxState();
+        }
+
+        function saveData() {
+            saveLocalOnly();
+            // Debounced auto-push so clicking +1 rapidly doesn't spam GitHub commits
+            if (isGHConfigured() && ghConfig.autoSync) {
+                setGHStatus('Pending...', 'busy');
+                clearTimeout(syncTimer);
+                syncTimer = setTimeout(() => {
+                    pushToGitHub();
+                }, 1500);
+            }
         }
 
         function switchTab(subject) {
@@ -301,11 +496,7 @@
             document.getElementById(`${subject}-card`).classList.add('active');
             
             const sortingRow = document.getElementById('sorting-toggle-row');
-            if(subject === 'dash') {
-                sortingRow.style.display = 'none';
-            } else {
-                sortingRow.style.display = 'flex';
-            }
+            sortingRow.style.display = (subject === 'dash') ? 'none' : 'flex';
             render();
         }
 
@@ -442,84 +633,6 @@
             render();
         }
 
-        function updateBackupCodeBoxState() {
-            const packageData = { trackerData: trackerData, subGroupsMap: subGroupsMap, targetThresholds: targetThresholds };
-            document.getElementById('backup-code-box').value = btoa(encodeURIComponent(JSON.stringify(packageData)));
-        }
-
-        function copyBackupToClipboard() {
-            updateBackupCodeBoxState();
-            const box = document.getElementById('backup-code-box');
-            box.select(); box.setSelectionRange(0, 99999);
-            navigator.clipboard.writeText(box.value).then(() => { alert("Syllabus backup code copied!"); });
-        }
-
-        function toggleRestoreWindow() {
-            document.getElementById('mobile-restore-gate').classList.toggle('active');
-        }
-
-        /* HIGH-VOLUME NATIVE INPUT INTERFACE
-           Completely replaces prompt() calls to accommodate large datasets effortlessly
-        */
-        function executeNativeImportPipeline() {
-            let input = document.getElementById('mobile-paste-area').value.trim();
-            if (!input) return alert("Please paste the data string into the text box first.");
-
-            let parsedData;
-            try {
-                let clearText = input;
-                if (clearText.startsWith("const sscBackupData = ")) {
-                    clearText = clearText.replace("const sscBackupData = ", "");
-                    if (clearText.endsWith(";")) clearText = clearText.slice(0, -1);
-                }
-                
-                if (clearText.startsWith("{")) {
-                    parsedData = JSON.parse(clearText);
-                } else {
-                    parsedData = JSON.parse(decodeURIComponent(atob(input)));
-                }
-
-                if (parsedData.trackerData && parsedData.subGroupsMap) {
-                    for (let s in parsedData.subGroupsMap) {
-                        if (Array.isArray(parsedData.subGroupsMap[s])) {
-                            parsedData.subGroupsMap[s] = parsedData.subGroupsMap[s].filter(g => g !== "General");
-                        } else {
-                            parsedData.subGroupsMap[s] = [];
-                        }
-                    }
-                    for (let s in parsedData.trackerData) {
-                        if (Array.isArray(parsedData.trackerData[s])) {
-                            parsedData.trackerData[s].forEach(t => {
-                                if (t.group === "General") t.group = "";
-                                if (!t.lastUpdated) t.lastUpdated = Date.now();
-                            });
-                        } else {
-                            parsedData.trackerData[s] = [];
-                        }
-                    }
-
-                    trackerData = parsedData.trackerData;
-                    subGroupsMap = parsedData.subGroupsMap;
-                    
-                    if (parsedData.targetThresholds) {
-                        targetThresholds = parsedData.targetThresholds;
-                    } else {
-                        targetThresholds = { english: 100, maths: 100, reasoning: 100, ga: 100 };
-                    }
-                    
-                    saveData(); 
-                    document.getElementById('mobile-paste-area').value = "";
-                    document.getElementById('mobile-restore-gate').classList.remove('active');
-                    switchTab('dash'); 
-                    alert("Syllabus database fully restored successfully!");
-                } else {
-                    alert("Data error: Key parameters missing.");
-                }
-            } catch (err) { 
-                alert("Failed to parse data string. Please ensure you copied the entire string completely."); 
-            }
-        }
-
         function render() {
             const subjects = ['english', 'maths', 'reasoning', 'ga'];
             document.getElementById('global-sort-toggle').checked = autoSortActive;
@@ -582,7 +695,6 @@
                 aggregateQuestionsCount += subjectTotalQuestionsSum;
                 totalQuestionsBadge.innerText = `Total Q: ${subjectTotalQuestionsSum}`;
 
-                // SMART CRITERIA AMENDMENT BASELINE ENGINE CALCULATOR
                 let average = 0;
                 let attemptedTopicsList = topicsList.filter(item => item.questions > 0);
                 if (attemptedTopicsList.length > 0) {
@@ -674,9 +786,9 @@
 
             document.getElementById('dash-total-q').innerText = aggregateQuestionsCount;
             document.getElementById('dash-total-stale').innerText = aggregateStaleTopicsCount;
-            updateBackupCodeBoxState();
         }
 
+        initGHUI();
         render();
     </script>
 </body>
