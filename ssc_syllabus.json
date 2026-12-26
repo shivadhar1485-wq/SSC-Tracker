@@ -1,0 +1,724 @@
+{
+  "trackerData": {
+    "english": [],
+    "maths": [
+      {
+        "name": "Percentage",
+        "questions": 60,
+        "group": "Arithmetic",
+        "lastUpdated": 1784328158812
+      },
+      {
+        "name": "Average",
+        "questions": 30,
+        "group": "Arithmetic",
+        "lastUpdated": 1798182582102
+      },
+      {
+        "name": "Ratio and proportion",
+        "questions": 102,
+        "group": "Arithmetic",
+        "lastUpdated": 1797191551438
+      },
+      {
+        "name": "Partnership",
+        "questions": 0,
+        "group": "Arithmetic",
+        "lastUpdated": 1783539582500
+      },
+      {
+        "name": "Profit and loss",
+        "questions": 15,
+        "group": "Arithmetic",
+        "lastUpdated": 1786736360265
+      },
+      {
+        "name": "Discount",
+        "questions": 0,
+        "group": "Arithmetic",
+        "lastUpdated": 1783539591818
+      },
+      {
+        "name": "Time and work",
+        "questions": 80,
+        "group": "Arithmetic",
+        "lastUpdated": 1797452712420
+      },
+      {
+        "name": "Pipe and cistern",
+        "questions": 20,
+        "group": "Arithmetic",
+        "lastUpdated": 1797254414777
+      },
+      {
+        "name": "Simple and compound interest",
+        "questions": 20,
+        "group": "Arithmetic",
+        "lastUpdated": 1797191569631
+      },
+      {
+        "name": "Time, speed and distance",
+        "questions": 60,
+        "group": "Arithmetic",
+        "lastUpdated": 1793650669913
+      },
+      {
+        "name": "Number system",
+        "questions": 23,
+        "group": "Advance",
+        "lastUpdated": 1783700071739
+      },
+      {
+        "name": "Simplification",
+        "questions": 30,
+        "group": "Advance",
+        "lastUpdated": 1797694966448
+      },
+      {
+        "name": "Algebra",
+        "questions": 50,
+        "group": "Advance",
+        "lastUpdated": 1797694980556
+      },
+      {
+        "name": "Trigonometry",
+        "questions": 0,
+        "group": "Advance",
+        "lastUpdated": 1783700114753
+      },
+      {
+        "name": "Height and distance",
+        "questions": 0,
+        "group": "Advance",
+        "lastUpdated": 1783700126158
+      },
+      {
+        "name": "Mensuration 2D",
+        "questions": 30,
+        "group": "Advance",
+        "lastUpdated": 1797796271544
+      },
+      {
+        "name": "Mensuration 3D",
+        "questions": 0,
+        "group": "Advance",
+        "lastUpdated": 1783700151742
+      },
+      {
+        "name": "Geometry",
+        "questions": 0,
+        "group": "Advance",
+        "lastUpdated": 1783700157188
+      },
+      {
+        "name": "Data interpretation",
+        "questions": 0,
+        "group": "Advance",
+        "lastUpdated": 1783700163206
+      }
+    ],
+    "reasoning": [
+      {
+        "name": "Number series",
+        "questions": 20,
+        "group": "Verbal",
+        "lastUpdated": 1797258978643
+      },
+      {
+        "name": "Letter series",
+        "questions": 50,
+        "group": "Verbal",
+        "lastUpdated": 1797258986362
+      },
+      {
+        "name": "Mathematical operation",
+        "questions": 35,
+        "group": "Verbal",
+        "lastUpdated": 1794595857269
+      },
+      {
+        "name": "Calendar",
+        "questions": 90,
+        "group": "Verbal",
+        "lastUpdated": 1797796295993
+      },
+      {
+        "name": "Coding decoding",
+        "questions": 50,
+        "group": "Verbal",
+        "lastUpdated": 1797258994695
+      },
+      {
+        "name": "Counting figure",
+        "questions": 0,
+        "group": "Verbal",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Blood relation",
+        "questions": 20,
+        "group": "Verbal",
+        "lastUpdated": 1784660900982
+      },
+      {
+        "name": "Ranking arrangement",
+        "questions": 0,
+        "group": "Verbal",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Sitting arrangement",
+        "questions": 30,
+        "group": "Verbal",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Venn diagram",
+        "questions": 0,
+        "group": "Verbal",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Find the wrong term",
+        "questions": 0,
+        "group": "Verbal",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Word formation",
+        "questions": 15,
+        "group": "Verbal",
+        "lastUpdated": 1794595779072
+      },
+      {
+        "name": "Arrangement of word in logical order",
+        "questions": 26,
+        "group": "Verbal",
+        "lastUpdated": 1794595793816
+      },
+      {
+        "name": "Dictionary",
+        "questions": 30,
+        "group": "Verbal",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Jumbling",
+        "questions": 30,
+        "group": "Verbal",
+        "lastUpdated": 1780521377583
+      },
+      {
+        "name": "Syllogism",
+        "questions": 30,
+        "group": "Verbal",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Analogy & similarity",
+        "questions": 30,
+        "group": "Verbal",
+        "lastUpdated": 1780522850147
+      },
+      {
+        "name": "Classification (odd one out)",
+        "questions": 0,
+        "group": "Verbal",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Dice",
+        "questions": 20,
+        "group": "Verbal",
+        "lastUpdated": 1797452611012
+      },
+      {
+        "name": "Cube & cuboid",
+        "questions": 0,
+        "group": "Verbal",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Pair formation",
+        "questions": 0,
+        "group": "Verbal",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Inequality",
+        "questions": 0,
+        "group": "Verbal",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Missing number",
+        "questions": 30,
+        "group": "Verbal",
+        "lastUpdated": 1798182661213
+      },
+      {
+        "name": "Clock",
+        "questions": 0,
+        "group": "Verbal",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Direction",
+        "questions": 0,
+        "group": "Verbal",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Matrix",
+        "questions": 0,
+        "group": "Verbal",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Arithmetic problem",
+        "questions": 0,
+        "group": "Verbal",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Statement & conclusion",
+        "questions": 0,
+        "group": "Verbal",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Statement & assumption",
+        "questions": 0,
+        "group": "Verbal",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Cause & effect",
+        "questions": 0,
+        "group": "Verbal",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Data sufficiency",
+        "questions": 0,
+        "group": "Verbal",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Statement & argument",
+        "questions": 0,
+        "group": "Verbal",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Puzzle",
+        "questions": 0,
+        "group": "Verbal",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Classification figure",
+        "questions": 0,
+        "group": "Non Verbal",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Embedded figure",
+        "questions": 0,
+        "group": "Non Verbal",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Mirror image",
+        "questions": 0,
+        "group": "Non Verbal",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Non verbal series",
+        "questions": 0,
+        "group": "Non Verbal",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Paper folding",
+        "questions": 0,
+        "group": "Non Verbal",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Rotation of figure",
+        "questions": 0,
+        "group": "Non Verbal",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Dot situation",
+        "questions": 0,
+        "group": "Non Verbal",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Completion of figure",
+        "questions": 16,
+        "group": "Non Verbal",
+        "lastUpdated": 1794599794055
+      },
+      {
+        "name": "Deviation of figure",
+        "questions": 7,
+        "group": "Non Verbal",
+        "lastUpdated": 1794599383390
+      },
+      {
+        "name": "Water image",
+        "questions": 44,
+        "group": "Non Verbal",
+        "lastUpdated": 1794599123559
+      },
+      {
+        "name": "Analogy figure",
+        "questions": 22,
+        "group": "Non Verbal",
+        "lastUpdated": 1794598304596
+      }
+    ],
+    "ga": [
+      {
+        "name": "River system of India",
+        "questions": 0,
+        "group": "Geography",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Hills and mountains",
+        "questions": 0,
+        "group": "Geography",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Himalayas",
+        "questions": 0,
+        "group": "Geography",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Ghats of India",
+        "questions": 0,
+        "group": "Geography",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Coastal area",
+        "questions": 0,
+        "group": "Geography",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Passes of India",
+        "questions": 0,
+        "group": "Geography",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Plateaus",
+        "questions": 0,
+        "group": "Geography",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Islands of India",
+        "questions": 0,
+        "group": "Geography",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "National parks",
+        "questions": 0,
+        "group": "Geography",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Biosphere reserve",
+        "questions": 0,
+        "group": "Geography",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Tiger",
+        "questions": 0,
+        "group": "Geography",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Elephant",
+        "questions": 0,
+        "group": "Geography",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Lakes",
+        "questions": 0,
+        "group": "Geography",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Sails",
+        "questions": 0,
+        "group": "Geography",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Vegetation",
+        "questions": 0,
+        "group": "Geography",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Rocks",
+        "questions": 0,
+        "group": "Geography",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Tribes",
+        "questions": 0,
+        "group": "Geography",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Census",
+        "questions": 0,
+        "group": "Geography",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Climate",
+        "questions": 0,
+        "group": "Geography",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Dams",
+        "questions": 0,
+        "group": "Geography",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Projects",
+        "questions": 0,
+        "group": "Geography",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Nuclear power",
+        "questions": 0,
+        "group": "Geography",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "GI tags",
+        "questions": 0,
+        "group": "Geography",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Population",
+        "questions": 0,
+        "group": "Geography",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "North America",
+        "questions": 0,
+        "group": "Geography",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "South America",
+        "questions": 0,
+        "group": "Geography",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Africa",
+        "questions": 0,
+        "group": "Geography",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Australia",
+        "questions": 0,
+        "group": "Geography",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Europe",
+        "questions": 0,
+        "group": "Geography",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Asia",
+        "questions": 0,
+        "group": "Geography",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Antarctica",
+        "questions": 0,
+        "group": "Geography",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Globe",
+        "questions": 0,
+        "group": "Geography",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Cosmos",
+        "questions": 0,
+        "group": "Geography",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Solar system",
+        "questions": 0,
+        "group": "Geography",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Theories",
+        "questions": 0,
+        "group": "Geography",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Earthquake",
+        "questions": 0,
+        "group": "Geography",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Volcanoes",
+        "questions": 0,
+        "group": "Geography",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Interior part of earth",
+        "questions": 0,
+        "group": "Geography",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Tides",
+        "questions": 0,
+        "group": "Geography",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Money",
+        "questions": 0,
+        "group": "Economics",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "RBI",
+        "questions": 0,
+        "group": "Economics",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Inflation",
+        "questions": 0,
+        "group": "Economics",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Monetary policies",
+        "questions": 0,
+        "group": "Economics",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Budget",
+        "questions": 0,
+        "group": "Economics",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Tax",
+        "questions": 0,
+        "group": "Economics",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Economic planning",
+        "questions": 0,
+        "group": "Economics",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "National income",
+        "questions": 0,
+        "group": "Economics",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Indian banking system",
+        "questions": 0,
+        "group": "Economics",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Foreign trade",
+        "questions": 0,
+        "group": "Economics",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Financial market",
+        "questions": 0,
+        "group": "Economics",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Demand & supply",
+        "questions": 0,
+        "group": "Economics",
+        "lastUpdated": 1780095538552
+      },
+      {
+        "name": "Other",
+        "questions": 0,
+        "group": "Economics",
+        "lastUpdated": 1780095538552
+      }
+    ]
+  },
+  "subGroupsMap": {
+    "english": [],
+    "maths": [
+      "Arithmetic",
+      "Advance"
+    ],
+    "reasoning": [
+      "Verbal",
+      "Non Verbal"
+    ],
+    "ga": [
+      "Geography",
+      "Economics"
+    ]
+  },
+  "targetThresholds": {
+    "english": 100,
+    "maths": 100,
+    "reasoning": 100,
+    "ga": 100
+  },
+  "autoSortActive": false,
+  "updatedAt": "2026-12-26T22:54:52.150Z"
+}
